@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,8 +15,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([
-            KopiPabloSeeder::class,
-        ]);
+        // Hanya isi data awal jika database masih kosong agar pesanan tidak pernah terhapus saat restart/redeploy
+        if (DB::table('categories')->count() === 0) {
+            $this->call([
+                KopiPabloSeeder::class,
+            ]);
+        }
     }
 }

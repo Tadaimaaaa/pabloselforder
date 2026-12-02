@@ -60,6 +60,7 @@ Route::get('/orders', [CustomerController::class, 'orders'])->name('orders');
 Route::get('/system-setup-db', function () {
     try {
         \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
         \Illuminate\Support\Facades\Artisan::call('optimize:clear');
         return response()->json([
             'status' => 'success',

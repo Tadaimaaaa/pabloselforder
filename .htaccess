@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Blokir akses langsung ke file sensitif Laravel
+    RewriteRule ^(\.env(\..*)?|\.git.*|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|Procfile|nixpacks\.toml|vite\.config\.js|.*\.sql|.*\.sqlite)$ - [F,L,NC]
+
+    # Blokir akses langsung ke folder internal Laravel
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/.*)?$ - [F,L,NC]
+
+    # Arahkan root (/) langsung ke public/index.php
+    RewriteRule ^$ public/index.php [L]
+
+    # Arahkan semua request lain ke folder public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
